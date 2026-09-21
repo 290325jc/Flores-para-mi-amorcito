@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Elisbert 🌻</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family: Georgia, "Times New Roman", serif;
+  background:linear-gradient(#ffe9a8,#fff7d6 55%,#d9efc1);
+  color:#5d4214;
+  touch-action:manipulation;
+}
+.scene{position:relative;width:100%;height:100%;overflow:hidden}
+.sun{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff0a0;right:10%;top:8%;box-shadow:0 0 55px #fff2a8;opacity:.8}
+.sky{position:absolute;inset:0;background:radial-gradient(circle at 20% 18%,#fff 0 1%,transparent 2%),radial-gradient(circle at 70% 25%,#fff8 0 1%,transparent 2%);opacity:.45}
+.ground{position:absolute;bottom:-8%;left:-5%;width:110%;height:38%;background:#83b85b;border-radius:50% 50% 0 0/20% 20% 0 0}
+.title{position:absolute;top:8%;left:0;right:0;text-align:center;z-index:4}
+.title h1{margin:0;font-size:clamp(2rem,8vw,4rem);font-weight:normal;text-shadow:0 2px 8px #fff}
+.title p{margin:8px;font-size:clamp(1rem,4vw,1.35rem)}
+.flower{position:absolute;bottom:13%;width:12px;height:44%;background:#4f8b3a;border-radius:10px;transform-origin:bottom;animation:sway 4s ease-in-out infinite}
+.flower .head{position:absolute;top:-22px;left:50%;width:48px;height:48px;transform:translateX(-50%);cursor:pointer}
+.flower .head i{position:absolute;width:21px;height:30px;background:#ffd21c;border-radius:50% 50% 45% 45%;left:14px;top:9px;transform-origin:10px 15px}
+.flower .head i:nth-child(1){transform:rotate(0deg) translateY(-13px)}
+.flower .head i:nth-child(2){transform:rotate(60deg) translateY(-13px)}
+.flower .head i:nth-child(3){transform:rotate(120deg) translateY(-13px)}
+.flower .head i:nth-child(4){transform:rotate(180deg) translateY(-13px)}
+.flower .head i:nth-child(5){transform:rotate(240deg) translateY(-13px)}
+.flower .head i:nth-child(6){transform:rotate(300deg) translateY(-13px)}
+.flower .head b{position:absolute;width:18px;height:18px;background:#7b4d17;border-radius:50%;left:15px;top:15px}
+.f1{left:12%;height:38%;animation-delay:-1s}.f2{left:30%;height:30%;animation-delay:-2.5s}.f3{left:50%;height:46%;animation-delay:-.4s}.f4{left:69%;height:34%;animation-delay:-1.8s}.f5{left:86%;height:42%;animation-delay:-3s}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.card{
+ position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);
+ width:min(88%,420px);padding:28px 25px;border-radius:25px;
+ background:#fffaf0eF;box-shadow:0 15px 50px #76550033;backdrop-filter:blur(7px);
+ text-align:center;opacity:0;pointer-events:none;transition:.5s;
+}
+.card.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.card h2{margin:0 0 12px;font-size:2rem;font-weight:normal;color:#9a6a00}
+.card p{font-size:1.15rem;line-height:1.65;margin:10px 0}
+.btn{border:0;background:#f3c515;color:#604500;padding:12px 20px;border-radius:999px;font-size:1rem;cursor:pointer}
+.hint{position:absolute;z-index:5;bottom:5%;left:0;right:0;text-align:center;font-size:.95rem;color:#fff;text-shadow:0 1px 3px #456}
+.petal{position:absolute;top:-30px;font-size:22px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="scene">
+ <div class="sky"></div><div class="sun"></div><div class="ground"></div>
+ <div class="title"><h1>Para ti, Elisbert 🌻</h1><p>Porque algunas flores duran un momento… pero lo que siento por ti, no.</p></div>
+
+ <div class="flower f1"><div class="head" onclick="openCard('Eres mi flor amarilla favorita. 💛')"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+ <div class="flower f2"><div class="head" onclick="openCard('Gracias por hacer que mis días tengan más luz. ✨')"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+ <div class="flower f3"><div class="head" onclick="openCard('Si pudiera regalarte todas las flores del mundo, aun así sentiría que me faltan flores para decirte cuánto te quiero. 🌻')"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+ <div class="flower f4"><div class="head" onclick="openCard('Esta flor es virtual… pero mi amor por ti es completamente real. ❤️')"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+ <div class="flower f5"><div class="head" onclick="openCard('Te elegiría una y otra vez. 🌻')"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div></div>
+
+ <div class="card" id="card"><h2>🌻 Para mi niña</h2><p id="message"></p><button class="btn" onclick="closeCard()">Volver a las flores</button></div>
+ <div class="hint">Toca las flores 🌻</div>
+</div>
+<script>
+function openCard(msg){
+ document.getElementById('message').textContent=msg;
+ document.getElementById('card').classList.add('show');
+}
+function closeCard(){document.getElementById('card').classList.remove('show')}
+function petals(){
+ for(let i=0;i<12;i++){
+  const p=document.createElement('div'); p.className='petal'; p.textContent='🌻';
+  p.style.left=Math.random()*100+'%'; p.style.animationDuration=(5+Math.random()*5)+'s';
+  p.style.animationDelay=(Math.random()*3)+'s'; document.querySelector('.scene').appendChild(p);
+  setTimeout(()=>p.remove(),11000);
+ }
+}
+setInterval(petals,4200); petals();
+</script>
+</body>
+</html>
